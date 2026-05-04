@@ -1,0 +1,50 @@
+{% extends 'notes/base.html' %}
+
+{% block title %}{% if object %}Edit Note{% else %}New Note{% endif %}{% endblock %}
+
+{% block content %}
+<div style="max-width: 800px; margin: 0 auto;">
+    <div class="notes-header">
+        <h2>{% if object %}Edit Note{% else %}Create New Note{% endif %}</h2>
+        <a href="{% url 'note_list' %}" class="btn btn-outline">Back to Notes</a>
+    </div>
+
+    <div class="note-form-full">
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                    <div style="color: var(--danger); margin-top: 0.5rem; font-size: 0.75rem;">
+                        {{ field.errors.0 }}
+                    </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 2rem;">
+                {% if object %}
+                    <a href="{% url 'generate_ai_insight' object.pk %}" class="btn btn-outline" style="border-color: #a855f7; color: #a855f7;">
+                        ✨ Generate AI Insights
+                    </a>
+                {% else %}
+                    <div></div>
+                {% endif %}
+                <button type="submit" class="btn btn-primary" style="padding: 0.75rem 2rem;">Save Note</button>
+            </div>
+        </form>
+    </div>
+
+    {% if object and object.ai_insights %}
+    <div class="ai-insights-panel" style="margin-top: 2rem; background: rgba(99, 102, 241, 0.1); border: 1px solid #6366f1; padding: 2rem; border-radius: 1rem; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.15);">
+        <h3 style="margin-bottom: 1rem; color: #a855f7; display: flex; align-items: center; gap: 0.5rem;">
+            ✨ AI Insights
+        </h3>
+        <div class="ai-content" style="line-height: 1.8;">
+            {{ object.ai_insights|safe }}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

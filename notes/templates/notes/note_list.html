@@ -1,0 +1,32 @@
+{% extends 'notes/base.html' %}
+
+{% block title %}My Notes{% endblock %}
+
+{% block content %}
+<div class="notes-header">
+    <h2>My Notes</h2>
+    <a href="{% url 'note_create' %}" class="btn btn-primary">+ New Note</a>
+</div>
+
+{% if notes %}
+    <div class="notes-grid">
+        {% for note in notes %}
+        <div class="note-card">
+            <div class="note-title">{{ note.title }}</div>
+            <div class="note-content">{{ note.content|linebreaksbr }}</div>
+            <div class="note-meta">Last updated: {{ note.updated_at|date:"M d, Y" }}</div>
+            <div class="note-actions">
+                <a href="{% url 'note_update' note.pk %}" class="btn btn-outline" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">Edit</a>
+                <a href="{% url 'note_delete' note.pk %}" class="btn btn-danger" style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">Delete</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div style="text-align: center; padding: 4rem 0; color: var(--text-muted);">
+        <h3 style="margin-bottom: 1rem;">No notes yet.</h3>
+        <p>Create your first note to get started!</p>
+        <a href="{% url 'note_create' %}" class="btn btn-primary" style="margin-top: 1rem;">Create Note</a>
+    </div>
+{% endif %}
+{% endblock %}
